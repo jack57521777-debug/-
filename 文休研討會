@@ -1,1 +1,1011 @@
-https://drive.google.com/file/d/1RgZFR7K3h4MCyDaz83aSBQOrGB0bYGOI/view?usp=drivesdk
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 文化與休閒學術研討會—地方共好與智慧創新</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 自訂 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-teal': '#114B5F',       /* 深藍綠主色 */
+                        'brand-teal-dark': '#0A3140',  /* 深藍綠（強調） */
+                        'brand-teal-light': '#E6F0F3', /* 淺藍綠底色 */
+                        'brand-cream': '#F8F6F0',      /* 米白背景色 */
+                        'brand-cream-dark': '#EAE6DC', /* 米白邊框色 */
+                        'brand-accent': '#C28B44',     /* 溫潤金銅點綴色 */
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 頁面切換與淡入效果（保持清爽不花俏） */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .tab-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 側欄導覽按鈕高亮樣式 */
+        .nav-item.active {
+            background-color: #E6F0F3;
+            color: #114B5F;
+            font-weight: 700;
+            border-right: 4px solid #114B5F;
+        }
+
+        /* 主題卡片微微浮起效果 */
+        .topic-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(17, 75, 95, 0.12);
+            border-color: #114B5F;
+        }
+
+        /* 捲動淡入元素 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 半透明玻璃擬態卡片（用於首頁倒數計時） */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* 圖片載入失敗時的優雅替代底色 */
+        .img-fallback {
+            background: linear-gradient(135deg, #114B5F 0%, #0A3140 100%);
+        }
+
+        /* 全站圖片放大鏡游標提示 */
+        img {
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-slate-800 font-sans antialiased selection:bg-brand-teal selection:text-white">
+
+    <!-- 手機版固定上方導覽列 -->
+    <header class="lg:hidden fixed top-0 left-0 right-0 z-50 bg-brand-teal text-white shadow-md">
+        <div class="flex items-center justify-between px-4 h-16">
+            <div class="flex items-center gap-2.5">
+                <img src="https://drive.google.com/thumbnail?id=1z3k5r2ZjZT5iGSZzFpnPCxlE0F7v2uML&sz=w400"
+                     alt="文休系系徽"
+                     class="w-9 h-9 rounded-full object-contain bg-white p-0.5 shrink-0"
+                     onerror="this.style.display='none'">
+                <div class="flex flex-col leading-tight">
+                    <span class="font-bold text-sm sm:text-base tracking-wide">2027 文化與休閒學術研討會</span>
+                    <span class="text-[11px] text-slate-300">地方共好與智慧創新</span>
+                </div>
+            </div>
+            <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="開啟選單">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- 手機版下拉選單 -->
+        <nav id="mobile-menu" class="hidden bg-brand-teal-dark border-t border-white/10 px-3 py-3 space-y-1">
+            <button data-target="home" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">首頁</button>
+            <button data-target="about" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">關於研討會</button>
+            <button data-target="cfp" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">論文徵稿</button>
+            <button data-target="program" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">議程</button>
+            <button data-target="registration" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">報名資訊</button>
+            <button data-target="venue" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">交通與場地</button>
+            <button data-target="contact" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 transition-colors">聯絡我們</button>
+        </nav>
+    </header>
+
+    <!-- 整體雙欄容器：左側固定側欄 + 右側主內容 -->
+    <div class="flex min-h-screen">
+
+        <!-- 桌面版左側固定側欄導覽 -->
+        <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-brand-cream-dark shadow-sm z-40">
+            <!-- 側欄頂部標題區與系徽 -->
+            <div class="p-6 bg-brand-teal text-white flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-white p-1.5 shadow-md mb-3 flex items-center justify-center overflow-hidden">
+                    <img src="https://drive.google.com/thumbnail?id=1z3k5r2ZjZT5iGSZzFpnPCxlE0F7v2uML&sz=w400"
+                         alt="國立臺東大學文化資源與休閒產業學系系徽"
+                         class="w-full h-full object-contain"
+                         onerror="this.parentElement.style.display='none'">
+                </div>
+                <div class="text-[11px] tracking-widest text-brand-cream/80 mb-1">2027 CONFERENCE</div>
+                <h1 class="font-bold text-base leading-snug">文化與休閒學術研討會</h1>
+                <p class="text-xs text-brand-cream/90 mt-1">地方共好與智慧創新</p>
+            </div>
+
+            <!-- 側欄選單 -->
+            <nav class="flex-1 py-6 space-y-1">
+                <button data-target="home" class="nav-item active w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                    <span>首頁</span>
+                </button>
+                <button data-target="about" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>關於研討會</span>
+                </button>
+                <button data-target="cfp" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    <span>論文徵稿</span>
+                </button>
+                <button data-target="program" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>議程</span>
+                </button>
+                <button data-target="registration" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                    <span>報名資訊</span>
+                </button>
+                <button data-target="venue" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span>交通與場地</span>
+                </button>
+                <button data-target="contact" class="nav-item w-full flex items-center gap-3 px-6 py-3.5 text-sm text-slate-600 hover:bg-brand-cream hover:text-brand-teal transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    <span>聯絡我們</span>
+                </button>
+            </nav>
+
+            <!-- 側欄底部快捷操作 -->
+            <div class="p-4 border-t border-brand-cream-dark space-y-2">
+                <a href="https://forms.gle/rR743K8YsmrQEYtB9" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 text-center rounded-lg bg-brand-teal text-white text-sm font-bold hover:bg-brand-teal-dark transition-colors">立即投稿／報名</a>
+                <p class="text-[11px] text-center text-slate-400 pt-2">國立臺東大學<br>文化資源與休閒產業學系</p>
+            </div>
+        </aside>
+
+        <!-- 右側主要內容區 -->
+        <main class="flex-1 lg:ml-64 pt-16 lg:pt-0 min-h-screen flex flex-col">
+            <div class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 lg:py-12">
+
+                <!-- ==================== 1. 首頁 ==================== -->
+                <section id="panel-home" class="tab-panel active space-y-10">
+                    <!-- 主視覺 Hero 全版背景卡片 -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-lg border border-brand-cream-dark img-fallback">
+                        <!-- 校園背景照片 -->
+                        <img src="https://drive.google.com/thumbnail?id=1yvuubk34aKgrGRdCHzgJOIJO_xGc658y&sz=w1600"
+                             alt="國立臺東大學校園"
+                             class="absolute inset-0 w-full h-full object-cover"
+                             onerror="this.style.display='none'">
+                        <!-- 深藍綠漸層遮罩 -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-teal-dark/90 via-brand-teal/80 to-brand-teal-dark/75"></div>
+
+                        <!-- 前景內容 -->
+                        <div class="relative z-10 p-7 sm:p-10 lg:p-12 text-white flex flex-col items-center text-center space-y-6">
+                            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium tracking-wider">
+                                <span>2027 年 5 月 14 日（星期五）09:00–15:30</span>
+                            </div>
+
+                            <div class="max-w-3xl space-y-2">
+                                <h2 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight tracking-tight drop-shadow-sm">
+                                    2027 文化與休閒學術研討會<br>
+                                    <span class="text-brand-cream/95 mt-1 block">— 地方共好與智慧創新</span>
+                                </h2>
+                                <p class="text-sm sm:text-lg text-brand-cream/85 tracking-wide font-medium pt-1">
+                                    Local Co-prosperity and Smart Innovation
+                                </p>
+                            </div>
+
+                            <div class="text-xs sm:text-sm text-brand-cream/90 space-y-1">
+                                <p>國立臺東大學知本校區師範學院淑真講堂</p>
+                                <p class="text-brand-cream/75">主辦：國立臺東大學 ｜ 承辦：國立臺東大學文化資源與休閒產業學系</p>
+                            </div>
+
+                            <!-- 半透明玻璃卡片：倒數計時器 -->
+                            <div class="w-full max-w-md pt-1">
+                                <div class="text-xs font-medium text-brand-cream/80 tracking-widest mb-2.5">距離研討會開幕還有</div>
+                                <div id="countdown" class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                                    <div class="glass-card rounded-2xl p-3 text-center">
+                                        <div id="cd-days" class="text-2xl sm:text-3xl font-bold text-white">000</div>
+                                        <div class="text-[11px] text-brand-cream/80 mt-0.5">天</div>
+                                    </div>
+                                    <div class="glass-card rounded-2xl p-3 text-center">
+                                        <div id="cd-hours" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                                        <div class="text-[11px] text-brand-cream/80 mt-0.5">時</div>
+                                    </div>
+                                    <div class="glass-card rounded-2xl p-3 text-center">
+                                        <div id="cd-minutes" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                                        <div class="text-[11px] text-brand-cream/80 mt-0.5">分</div>
+                                    </div>
+                                    <div class="glass-card rounded-2xl p-3 text-center">
+                                        <div id="cd-seconds" class="text-2xl sm:text-3xl font-bold text-amber-300">00</div>
+                                        <div class="text-[11px] text-brand-cream/80 mt-0.5">秒</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 主要按鈕 -->
+                            <div class="pt-2">
+                                <a href="https://forms.gle/rR743K8YsmrQEYtB9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-brand-accent text-white font-bold text-sm sm:text-base shadow-lg hover:bg-amber-700 transition-colors">
+                                    立即投稿／報名
+                                </a>
+                            </div>
+
+                            <!-- 徵稿海報區塊 -->
+                            <div class="w-full max-w-xs sm:max-w-sm mt-4 flex flex-col items-center">
+                                <div class="w-full rounded-2xl overflow-hidden shadow-lg bg-white/10 img-fallback">
+                                    <img src="https://lh3.googleusercontent.com/d/1yCxj9fdJnld-dVxMAjFDeOWghZoZSWof=w1200"
+                                         alt="研討會海報"
+                                         class="w-full h-auto block object-contain rounded-2xl"
+                                         onerror="this.style.display='none'">
+                                </div>
+                                <div class="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-brand-cream/90">
+                                    <span>祝大家聖誕節快樂</span>
+                                    <span class="text-brand-cream/50">|</span>
+                                    <a href="https://kujihunter.com/ichibankuji/2120" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition-colors">
+                                        查看原圖
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 三種角色快速導覽（UX 巧思） -->
+                    <div class="reveal">
+                        <h3 class="text-sm font-bold text-slate-500 tracking-wider mb-4">依您的身份快速前往</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button onclick="switchTab('cfp')" class="topic-card text-left bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-1">01. 我想投稿</div>
+                                <div class="font-bold text-brand-teal mb-1">查看八大主題與規則</div>
+                                <p class="text-xs text-slate-500 leading-relaxed">了解摘要字數、APA 第七版格式與匿名審查流程，立即送出稿件。</p>
+                            </button>
+                            <button onclick="switchTab('cfp')" class="topic-card text-left bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-1">02. 我已錄取要發表</div>
+                                <div class="font-bold text-brand-teal mb-1">海報規格與報名提醒</div>
+                                <p class="text-xs text-slate-500 leading-relaxed">查詢 A1 直式海報張貼時間、備詢時段，並前往填寫統一報名表。</p>
+                            </button>
+                            <button onclick="switchTab('registration')" class="topic-card text-left bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-1">03. 我想純與會交流</div>
+                                <div class="font-bold text-brand-teal mb-1">議程安排與線上報名</div>
+                                <p class="text-xs text-slate-500 leading-relaxed">掌握專題演講與發表議程，填寫基本資料與用餐選擇完成報名。</p>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. 關於研討會 ==================== -->
+                <section id="panel-about" class="tab-panel space-y-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">關於研討會</h2>
+                        <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-10 space-y-8">
+                        <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
+                            「2027 文化與休閒學術研討會—地方共好與智慧創新（Local Co-prosperity and Smart Innovation）」由國立臺東大學主辦、文化資源與休閒產業學系承辦，期能匯聚文化、休閒與觀光領域之研究能量，透過學術對話促進地方發展與產業創新。
+                        </p>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-brand-teal">辦理目的</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3 p-4 rounded-2xl bg-brand-cream">
+                                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-brand-teal text-white text-xs font-bold shrink-0 mt-0.5">1</span>
+                        <!-- 校園空拍照片 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="rounded-2xl overflow-hidden aspect-[16/10] img-fallback shadow-sm border border-brand-cream-dark">
+                                <img src="https://drive.google.com/thumbnail?id=1gYYCPhLNinJZj41tLoFgalrtyPktQyJM&sz=w1600"
+                                     alt="國立臺東大學知本校區空拍圖一"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden aspect-[16/10] img-fallback shadow-sm border border-brand-cream-dark">
+                                <img src="https://drive.google.com/thumbnail?id=1y7M2X7az8qWWG5Ea-cZcDj30Yuu3Hcci&sz=w1600"
+                                     alt="國立臺東大學知本校區空拍圖二"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                            </div>
+                        </div>
+
+                        <!-- 淑真講堂路線導覽影片 -->
+                        <div class="pt-4">
+                            <h3 class="text-lg font-bold text-brand-teal mb-3">淑真講堂怎麼走（路線導覽影片）</h3>
+                            <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-sm border border-brand-cream-dark bg-slate-900">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/b3ktz570AT4?si=1Rm0AnKelVrDiR4Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. 論文徵稿 ==================== -->
+                <section id="panel-cfp" class="tab-panel space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">論文徵稿</h2>
+                            <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+                            <a href="https://drive.google.com/file/d/1UuEgOJ95qN_mqAUYR_3tbvBjtl5rO9zM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-brand-teal text-brand-teal font-bold text-sm hover:bg-brand-teal-light/50 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                <span>附件一摘要格式（PDF）</span>
+                            </a>
+                            <a href="https://forms.gle/rR743K8YsmrQEYtB9" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-brand-teal text-white font-bold text-sm hover:bg-brand-teal-dark transition-colors">
+                                立即投稿／報名
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 八大徵稿主題卡片 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">八大徵稿主題</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 01</div>
+                                <div class="font-bold text-brand-teal leading-snug">文化創新與地方發展</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 02</div>
+                                <div class="font-bold text-brand-teal leading-snug">休閒、觀光及餐旅產業經營管理</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 03</div>
+                                <div class="font-bold text-brand-teal leading-snug">智慧創新、體驗行銷與消費者行為</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 04</div>
+                                <div class="font-bold text-brand-teal leading-snug">文化、永續發展與休閒教育</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 05</div>
+                                <div class="font-bold text-brand-teal leading-snug">民俗文化、地方共好與創生</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 06</div>
+                                <div class="font-bold text-brand-teal leading-snug">文化展演、休閒管理與節慶活動</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 07</div>
+                                <div class="font-bold text-brand-teal leading-snug">文化資產政策與休閒創新</div>
+                            </div>
+                            <div class="topic-card bg-white p-5 rounded-2xl border border-brand-cream-dark">
+                                <div class="text-xs font-bold text-brand-accent mb-2">THEME 08</div>
+                                <div class="font-bold text-brand-teal leading-snug">其他與文化、休閒產業相關議題</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 投稿規則與海報發表規範 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-teal mb-4">投稿與審查規則</h3>
+                                <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 shrink-0"></span><span>採<strong>摘要投稿</strong>及<strong>匿名審查</strong>制度。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 shrink-0"></span><span>中文摘要 <strong>500 字內</strong>、英文摘要 <strong>500 words 內</strong>。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 shrink-0"></span><span>關鍵詞 <strong>3–5 個</strong>。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 shrink-0"></span><span>參考文獻格式採 <strong>APA 第七版</strong>。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-2 shrink-0"></span><span>依審查結果安排<strong>口頭</strong>或<strong>海報</strong>發表。</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-6">
+                                <a href="https://drive.google.com/file/d/1UuEgOJ95qN_mqAUYR_3tbvBjtl5rO9zM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-cream border border-brand-teal/30 text-brand-teal font-bold text-sm hover:bg-brand-teal-light/50 transition-colors">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                    <span>附件一摘要格式（PDF）</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-brand-teal-light/60 rounded-3xl border border-brand-teal/15 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-teal mb-4">海報發表規範</h3>
+                                <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 shrink-0"></span><span>海報尺寸：<strong>A1 直式（59.4×84.1 公分）</strong>。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 shrink-0"></span><span>張貼時間：研討會當日 <strong>11:30 前</strong>完成張貼。</span></li>
+                                    <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 shrink-0"></span><span>備詢時間：<strong>12:40–13:20</strong> 由發表者於指定位置備詢。</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-6">
+                                <a href="https://forms.gle/rR743K8YsmrQEYtB9" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-2.5 rounded-xl bg-brand-teal text-white font-bold text-sm hover:bg-brand-teal-dark transition-colors">
+                                    立即投稿／報名
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. 議程 ==================== -->
+                <section id="panel-program" class="tab-panel space-y-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">當日議程</h2>
+                        <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                        <p class="text-sm text-slate-500 mt-3">2027 年 5 月 14 日（星期五）｜國立臺東大學知本校區師範學院淑真講堂及文休系教室</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-10">
+                        <div class="relative border-l-2 border-brand-teal/20 ml-3 sm:ml-4 space-y-8 py-2">
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">08:30</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">報到</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">09:00</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">開幕式</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-accent absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">09:10</div>
+                                <div class="text-lg font-bold text-brand-teal mt-0.5">專題演講</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal/50 absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">10:10</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">茶敘</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">10:40</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">口頭論文發表（一）</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-accent absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">12:00</div>
+                                <div class="text-lg font-bold text-brand-teal mt-0.5">午餐暨海報論文發表</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">13:30</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">口頭論文發表（二）</div>
+                            </div>
+                            <div class="relative pl-8">
+                                <span class="w-3.5 h-3.5 rounded-full bg-brand-teal absolute -left-[8px] top-1.5 ring-4 ring-white"></span>
+                                <div class="text-sm font-bold text-brand-accent">14:50</div>
+                                <div class="text-lg font-bold text-slate-800 mt-0.5">發表及與會證明核發、賦歸</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 5. 報名資訊 ==================== -->
+                <section id="panel-registration" class="tab-panel space-y-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">報名資訊</h2>
+                        <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-10 space-y-6">
+                        <div class="p-5 rounded-2xl bg-brand-teal-light/60 border border-brand-teal/15 text-slate-800 text-sm sm:text-base leading-relaxed">
+                            <strong>口頭發表</strong>、<strong>海報發表</strong>與<strong>單純與會</strong>者皆填寫同一份報名表，請於表單中選擇您的與會類型。實際完成發表者將核發<strong>發表證明</strong>。
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-brand-teal mb-4">報名表單填寫欄位說明</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-slate-700">
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>姓名</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>服務單位</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>職稱</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>連絡電話</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>E-mail</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>發表題目（單純與會者免填）</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>共同作者出席人數</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brand-cream">
+                                    <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+                                    <span>用餐選擇（葷食／素食／無需用餐）</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-brand-accent font-medium mt-4">
+                                ※ 提醒：兩位以上共同發表者請分開填寫報名表。
+                            </p>
+                        </div>
+
+                        <div class="pt-4">
+                            <a href="https://forms.gle/rR743K8YsmrQEYtB9" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3.5 rounded-xl bg-brand-teal text-white font-bold text-sm shadow-sm hover:bg-brand-teal-dark transition-colors">
+                                立即投稿／報名
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 6. 交通與場地 ==================== -->
+                <section id="panel-venue" class="tab-panel space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">交通與場地</h2>
+                            <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/vFi9nPDvxHWq9RZx6" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-teal text-white font-bold text-sm hover:bg-brand-teal-dark transition-colors">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <span>開啟 Google 地圖</span>
+                        </a>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-10 space-y-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-5 rounded-2xl bg-brand-cream">
+                                <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">研討會場地</div>
+                                <div class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                                    國立臺東大學知本校區<br>師範學院淑真講堂及文休系教室
+                                </div>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-brand-cream">
+                                <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">校區地址</div>
+                                <div class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                                    臺東市大學路二段 369 號
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 校園圖與空拍照片 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="rounded-2xl overflow-hidden aspect-[16/10] img-fallback shadow-sm border border-brand-cream-dark">
+                                <img src="https://lh3.googleusercontent.com/d/1aTdlFSxk5tFePnVzQb9pdcAoAWYnvEGo=w1600"
+                                     alt="國立臺東大學知本校區校園圖"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden aspect-[16/10] img-fallback shadow-sm border border-brand-cream-dark">
+                                <img src="https://drive.google.com/thumbnail?id=1y7M2X7az8qWWG5Ea-cZcDj30Yuu3Hcci&sz=w1600"
+                                     alt="國立臺東大學知本校區空拍圖"
+                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                     onerror="this.style.display='none'">
+                            </div>
+                        </div>
+
+                        <!-- 淑真講堂路線影片 -->
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-brand-teal">淑真講堂路線導覽影片</h3>
+                            <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-sm border border-brand-cream-dark bg-slate-900">
+                                <iframe class="w-full h-full"
+                                        src="https://www.youtube.com/embed/b3ktz570AT4"
+                                        title="淑真講堂怎麼走"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <!-- 前往國立臺東大學交通資訊 -->
+                        <div class="space-y-4 pt-2 border-t border-brand-cream-dark">
+                            <h3 class="text-lg font-bold text-brand-teal">前往國立臺東大學</h3>
+                            <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <span class="font-bold text-brand-teal">火車：</span>可搭火車至知本站下車，再搭乘東台灣客運(8129)至臺東大學站下車；或搭火車於臺東站下車，轉搭公車至臺東市區(轉運站)後，再轉搭東台灣客運(8129)開往內溫泉方向公車至臺東大學站下車。
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <span class="font-bold text-brand-teal">飛機：</span>搭機至豐年機場後，搭乘公車至臺東市區(轉運站)後，再轉搭東台灣客運(8129)開往知本溫泉線方向公車至臺東大學站下車。
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <span class="font-bold text-brand-teal">自行開車：</span>沿臺9線至臺東市青海路大學路口(約384.6km處)，轉大學路後直行約5分鐘可達校門；或從臺11線至知本路一段(約172.6km處)轉大學路約5分鐘可達校門。告知校門警衛為參加研討會，並支付停車費，可至師範學院旁停車場停車。
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <span class="font-bold text-brand-teal">公車：</span>可於臺東市區搭乘東台灣客運(8129)往內溫泉方向公車，於臺東大學站下車。詳細時刻表請至東台灣客運公司網站查詢。
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <span class="font-bold text-brand-teal">計程車(學校特約)：</span>知本校區到知本火車站單趟4人以內200元、4人以上每多1人加收50元；到臺東火車站單趟4人以內360元、每多1人加收90元；到臺東機場、臺東校區單趟4人以內300元、每多1人加收75元。夜間22:00至06:00加成一車單趟50元(知本站)、100元(臺東站、市區)，其餘車資按錶九折。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 前往師範學院淑真講堂文字指引 -->
+                        <div class="space-y-4 pt-2 border-t border-brand-cream-dark">
+                            <h3 class="text-lg font-bold text-brand-teal">前往師範學院淑真講堂</h3>
+                            <div class="p-5 rounded-2xl bg-brand-teal-light/50 border border-brand-teal/15 text-sm sm:text-base text-slate-800 leading-relaxed">
+                                <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 list-decimal list-inside">
+                                    <li>校門正門</li>
+                                    <li>看見校碑石右轉</li>
+                                    <li>沿車道到師範學院停車場</li>
+                                    <li>停車場旁白色建築即師範學院</li>
+                                    <li>走停車場立標旁人行道</li>
+                                    <li>沿人行道到師範學院</li>
+                                    <li>由此進入</li>
+                                    <li>右轉進走廊</li>
+                                    <li>直走淑真講堂在右手邊</li>
+                                    <li>由此進入淑真講堂</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 7. 聯絡我們 ==================== -->
+                <section id="panel-contact" class="tab-panel space-y-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-teal">聯絡我們</h2>
+                        <div class="w-12 h-1 bg-brand-accent mt-2 rounded-full"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-sm border border-brand-cream-dark p-6 sm:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div class="space-y-5">
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">承辦單位</div>
+                                    <div class="text-base sm:text-lg font-bold text-slate-800">國立臺東大學文化資源與休閒產業學系</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">研討會負責老師</div>
+                                    <div class="text-base sm:text-lg font-bold text-slate-800">紀老師</div>
+                                    <a href="tel:0928570298" class="inline-flex items-center gap-1.5 text-base font-bold text-brand-teal hover:underline mt-1">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                        <span>0928-570298</span>
+                                    </a>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-cream">
+                                    <div class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">投稿信箱</div>
+                                    <a href="mailto:nttucrliac2027@gmail.com" class="text-base sm:text-lg font-bold text-brand-teal hover:underline break-all">
+                                        nttucrliac2027@gmail.com
+                                    </a>
+                                </div>
+                                <div class="pt-1">
+                                    <a href="https://lin.ee/RZt6NaM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#06C755] text-white font-bold text-sm shadow-sm hover:bg-[#05b34c] transition-colors">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.93 1.77 5.51 4.46 7.03-.19.71-.69 2.58-.79 2.98-.12.49.18.48.38.35.16-.1 2.47-1.67 3.47-2.35.8.12 1.63.19 2.48.19 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+                                        <span>加入官方 LINE</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-brand-cream border border-brand-cream-dark text-center">
+                                <div class="w-44 h-44 sm:w-48 sm:h-48 bg-white rounded-2xl p-2 shadow-sm flex items-center justify-center overflow-hidden mb-3">
+                                    <img src="https://lh3.googleusercontent.com/d/1fNRi3lZLNnaGgOL6T3ExtNIN-WTYThP5=w800"
+                                         alt="官方 LINE QR Code"
+                                         class="w-full h-full object-contain"
+                                         onerror="this.style.display='none'">
+                                </div>
+                                <p class="text-sm font-bold text-brand-teal">掃描加入官方 LINE 帳號</p>
+                                <p class="text-xs text-slate-500 mt-1">即時接收研討會最新通知與諮詢</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- 頁尾（含三張 Logo 並排與官方 LINE 連結） -->
+            <footer class="border-t border-brand-cream-dark bg-white py-8 px-4 text-center">
+                <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-10 mb-5">
+                    <div class="h-12 sm:h-14 flex items-center justify-center bg-brand-cream/60 rounded-lg px-2">
+                        <img src="https://drive.google.com/thumbnail?id=1KzCji-tpcwj37R1G4jfeTYJNjWiZNZup&sz=w800"
+                             alt="國立臺東大學 Logo"
+                             class="h-10 sm:h-12 w-auto object-contain"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
+                    <div class="h-12 sm:h-14 flex items-center justify-center bg-brand-cream/60 rounded-lg px-2">
+                        <img src="https://drive.google.com/thumbnail?id=1G8iLFOSJmVvwkZ3rljmUCtS7Gy5aYVxS&sz=w800"
+                             alt="文化資源與休閒產業學系 Logo"
+                             class="h-10 sm:h-12 w-auto object-contain"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
+                    <div class="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-brand-cream/60 rounded-full p-1">
+                        <img src="https://drive.google.com/thumbnail?id=1j6e2AVk_VECvDUTJ-bbua8fDO-TipmJJ&sz=w400"
+                             alt="國立臺東大學圓形校徽"
+                             class="h-full w-full object-contain"
+                             onerror="this.parentElement.style.display='none'">
+                    </div>
+                </div>
+                <p class="font-medium text-xs sm:text-sm text-slate-700">2027 文化與休閒學術研討會—地方共好與智慧創新</p>
+                <p class="mt-1 text-xs text-slate-500">主辦單位：國立臺東大學 ｜ 承辦單位：國立臺東大學文化資源與休閒產業學系</p>
+                <div class="mt-3">
+                    <a href="https://lin.ee/RZt6NaM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#06C755] hover:underline">
+                        <span>官方 LINE 帳號：https://lin.ee/RZt6NaM</span>
+                    </a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 全螢幕圖片燈箱檢視器 (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/95 flex items-center justify-center overflow-hidden select-none touch-none" aria-modal="true" role="dialog">
+        <button id="lightbox-close" type="button" class="absolute top-4 right-4 z-[110] p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm transition-colors cursor-pointer" aria-label="關閉圖片檢視器">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <div id="lightbox-hint" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-[110] px-4 py-1.5 rounded-full bg-black/60 text-white/80 text-xs pointer-events-none whitespace-nowrap">
+            滾輪或雙指縮放 ｜ 拖曳移動 ｜ 雙擊放大／還原 ｜ 按 Esc 關閉
+        </div>
+        <img id="lightbox-img" src="" alt="全螢幕放大檢視" class="max-w-full max-h-full object-contain cursor-grab active:cursor-grabbing will-change-transform" draggable="false" />
+    </div>
+
+    <script>
+        // 側欄與手機版選單切換邏輯
+        const navButtons = document.querySelectorAll('.nav-item');
+        const mobileNavButtons = document.querySelectorAll('.mobile-nav-btn');
+        const panels = document.querySelectorAll('.tab-panel');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function switchTab(targetId) {
+            // 切換右側內容區
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const targetPanel = document.getElementById('panel-' + targetId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // 更新桌面版側欄高亮
+            navButtons.forEach(btn => {
+                if (btn.dataset.target === targetId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // 收合手機版選單並回到頂部
+            mobileMenu.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.target));
+        });
+
+        mobileNavButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.target));
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 即時倒數計時器（目標：2027/05/14 09:00:00）
+        const targetDate = new Date('2027-05-14T09:00:00+08:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').textContent = '0';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days);
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 捲動淡入效果（Intersection Observer）
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // 全螢幕圖片燈箱檢視器（支援滾輪縮放、雙指捏合、單指/滑鼠拖曳、雙擊放大還原）
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        let scale = 1;
+        let translateX = 0;
+        let translateY = 0;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let lastPinchDist = null;
+        let lastTapTime = 0;
+
+        function applyTransform(smooth = false) {
+            lightboxImg.style.transition = smooth ? 'transform 0.25s ease' : 'none';
+            lightboxImg.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
+        }
+
+        function resetTransform(smooth = false) {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+            applyTransform(smooth);
+        }
+
+        function getHighResUrl(src) {
+            if (!src) return src;
+            // 自動將 lh3 網址的 =w 參數換成 =w2400
+            if (src.includes('lh3.googleusercontent.com')) {
+                if (/=w\d+/.test(src)) {
+                    return src.replace(/=w\d+/, '=w2400');
+                }
+                return src + '=w2400';
+            }
+            return src;
+        }
+
+        function openLightbox(src, alt) {
+            resetTransform(false);
+            lightboxImg.src = getHighResUrl(src);
+            lightboxImg.alt = alt || '放大圖片';
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+        }
+
+        // 點擊全站任一圖片開啟燈箱（排除燈箱內圖片本身）
+        document.addEventListener('click', (e) => {
+            const img = e.target.closest('img');
+            if (img && img.id !== 'lightbox-img' && img.src) {
+                openLightbox(img.src, img.alt);
+            }
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        // 點擊黑色背景關閉
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // 按 Esc 鍵關閉
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        // 電腦版：滑鼠滾輪縮放
+        lightbox.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
+            scale = Math.min(Math.max(1, scale * zoomFactor), 5);
+            if (scale === 1) {
+                translateX = 0;
+                translateY = 0;
+            }
+            applyTransform(false);
+        }, { passive: false });
+
+        // 電腦版：雙擊放大／還原
+        lightboxImg.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            if (scale > 1.2) {
+                resetTransform(true);
+            } else {
+                scale = 2.5;
+                applyTransform(true);
+            }
+        });
+
+        // 電腦版：滑鼠拖曳移動
+        lightboxImg.addEventListener('mousedown', (e) => {
+            if (scale <= 1) return;
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+            lightboxImg.style.transition = 'none';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            applyTransform(false);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // 手機版：雙指捏合縮放與單指拖曳移動
+        lightboxImg.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                // 偵測手機雙擊放大／還原
+                const now = Date.now();
+                if (now - lastTapTime < 280) {
+                    if (scale > 1.2) {
+                        resetTransform(true);
+                    } else {
+                        scale = 2.5;
+                        applyTransform(true);
+                    }
+                    lastTapTime = 0;
+                    return;
+                }
+                lastTapTime = now;
+
+                isDragging = true;
+                startX = e.touches[0].clientX - translateX;
+                startY = e.touches[0].clientY - translateY;
+            } else if (e.touches.length === 2) {
+                isDragging = false;
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                lastPinchDist = Math.hypot(dx, dy);
+            }
+        }, { passive: true });
+
+        lightboxImg.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1 && isDragging && scale > 1) {
+                e.preventDefault();
+                translateX = e.touches[0].clientX - startX;
+                translateY = e.touches[0].clientY - startY;
+                applyTransform(false);
+            } else if (e.touches.length === 2 && lastPinchDist !== null) {
+                e.preventDefault();
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const dist = Math.hypot(dx, dy);
+                const ratio = dist / lastPinchDist;
+                scale = Math.min(Math.max(1, scale * ratio), 5);
+                lastPinchDist = dist;
+                if (scale === 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                applyTransform(false);
+            }
+        }, { passive: false });
+
+        lightboxImg.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) {
+                lastPinchDist = null;
+            }
+            if (e.touches.length === 0) {
+                isDragging = false;
+            }
+        });
+    </script>
+</body>
+</html>
